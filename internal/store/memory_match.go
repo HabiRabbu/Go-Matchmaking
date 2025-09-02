@@ -1,6 +1,7 @@
 package store
 
 import (
+	"sort"
 	"time"
 
 	"github.com/HabiRabbu/go-matchmaking/internal/model"
@@ -26,6 +27,14 @@ func (m *Memory) GetMatches() []*model.Match {
 	for _, v := range m.matches {
 		res = append(res, v)
 	}
+
+	sort.Slice(res, func(i, j int) bool {
+		if !res[i].CreatedAt.Equal(res[j].CreatedAt) {
+			return res[i].CreatedAt.Before(res[j].CreatedAt)
+		}
+		return res[i].ID < res[j].ID
+	})
+
 	return res
 }
 
